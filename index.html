@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNJUT TOOLS</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #00ffea;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ff00aa;
+            text-shadow: 0 0 10px #ff00aa;
+            font-size: 3em;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #00ffff;
+        }
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .menu button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background: #120030;
+            color: #00ffea;
+            border: 2px solid #ff00aa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .menu button:hover {
+            background: #ff00aa;
+            color: black;
+            box-shadow: 0 0 15px #ff00aa;
+        }
+        .section {
+            display: none;
+            padding: 20px;
+            background: rgba(10, 10, 30, 0.8);
+            border-radius: 10px;
+            border: 1px solid #00ffea;
+        }
+        .active { display: block; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #00ffea;
+            color: #00ffea;
+            border-radius: 5px;
+        }
+        button.generate {
+            width: 100%;
+            padding: 15px;
+            background: #ff00aa;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3em;
+            cursor: pointer;
+        }
+        button.generate:hover {
+            background: #00ffea;
+            box-shadow: 0 0 20px #00ffea;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #000;
+            border: 1px dashed #ff00aa;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        a.stress {
+            color: #ff0066;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>KNJUT TOOLS</h1>
+        <div class="menu">
+            <button onclick="showSection('dox')">1. DOXXING</button>
+            <button onclick="showSection('ddos')">2. DDoS L7 REAL</button>
+            <button onclick="showSection('payment')">3. PAYMENT GENERATOR</button>
+        </div>
+
+        <!-- DOXXING SECTION -->
+        <div id="dox" class="section active">
+            <h2>DOXXING MULTI METHOD</h2>
+            <p>Pilih metode, masukin target, langsung gas:</p>
+            <select id="doxMethod">
+                <option value="nope">Doxxing via Nomor HP</option>
+                <option value="nik">Doxxing via NIK KTP</option>
+                <option value="ip">Doxxing via IP Address</option>
+            </select>
+            <input type="text" id="doxTarget" placeholder="Masukin Nomor / NIK / IP target">
+            <button class="generate" onclick="doDox()">LAUNCH DOXX</button>
+            <div class="output" id="doxOutput"></div>
+        </div>
+
+        <!-- DDoS SECTION -->
+        <div id="ddos" class="section">
+            <h2>DDoS LAYER 7 NINJA / TLS</h2>
+            <input type="text" id="targetIp" placeholder="Target IP (contoh: 103.194.69.666)">
+            <input type="text" id="targetPort" placeholder="Port (contoh: 443 atau 80)" value="443">
+            <select id="method">
+                <option value="ninja">NINJA FLOOD</option>
+                <option value="tls">TLS BYPASS</option>
+            </select>
+            <input type="text" id="time" placeholder="Durasi detik (contoh: 300)" value="300">
+            <button class="generate" onclick="generateStress()">GENERATE STRESS LINK</button>
+            <div class="output" id="ddosOutput"></div>
+        </div>
+
+        <!-- PAYMENT GENERATOR -->
+        <div id="payment" class="section">
+            <h2>PAYMENT PAGE GENERATOR</h2>
+            <input type="text" id="storeName" placeholder="Nama Store (contoh: ELZZ STORE)">
+            <input type="text" id="nope" placeholder="Nomor Tujuan (contoh: 0851xxxxxxxx)">
+            <input type="text" id="qrLink" placeholder="Link QR Catbox.moe (wajib https://)">
+            <select id="theme">
+                <option value="blue">Biru Ke-item-iteman</option>
+                <option value="cyber">Cyber Hacking (Ijo-Ijoan)</option>
+                <option value="senja">Senja (Orange Ungu)</option>
+            </select>
+            <button class="generate" onclick="generatePayment()">GENERATE HTML PAYMENT</button>
+            <div class="output" id="paymentOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function doDox() {
+            const method = document.getElementById('doxMethod').value;
+            const target = document.getElementById('doxTarget').value.trim();
+            const output = document.getElementById('doxOutput');
+            if (!target) return alert('Isi target dulu kontol');
+
+            let links = '';
+            if (method === 'nope') {
+                links = `
+                    <p>Gas dox nomor: <b>${target}</b></p>
+                    <a href="https://getcontact.com/id/search/${target}" target="_blank">GetContact</a><br>
+                    <a href="https://www.truecaller.com/search/id/${target}" target="_blank">Truecaller</a><br>
+                    <a href="https://socialcatfish.com/search/${target}" target="_blank">SocialCatfish</a><br>
+                    <a href="https://www.numlookup.com/${target}" target="_blank">NumLookup</a><br>
+                    <a href="https://whocallsme.com/PhoneNumber/${target}" target="_blank">WhoCallsMe</a>
+                `;
+            } else if (method === 'nik') {
+                links = `
+                    <p>Dox NIK: <b>${target}</b></p>
+                    <a href="https://www.google.com/search?q=${target}+NIK" target="_blank">Google NIK Leak</a><br>
+                    <a href="https://breached.to/search.php?q=${target}" target="_blank">Breached.to</a><br>
+                    <a href="https://raidforums.com/search.php?q=${target}" target="_blank">Old RaidForums Archive</a>
+                `;
+            } else if (method === 'ip') {
+                links = `
+                    <p>Dox IP: <b>${target}</b></p>
+                    <a href="https://www.abuseipdb.com/check/${target}" target="_blank">AbuseIPDB</a><br>
+                    <a href="https://whois.domaintools.com/${target}" target="_blank">WHOIS</a><br>
+                    <a href="https://ipinfo.io/${target}" target="_blank">IPInfo</a><br>
+                    <a href="https://www.shodan.io/host/${target}" target="_blank">Shodan</a><br>
+                    <a href="https://censys.io/ipv4/${target}" target="_blank">Censys</a>
+                `;
+            }
+            output.innerHTML = links;
+            output.style.display = 'block';
+        }
+
+        function generateStress() {
+            const ip = document.getElementById('targetIp').value.trim();
+            const port = document.getElementById('targetPort').value;
+            const method = document.getElementById('method').value;
+            const time = document.getElementById('time').value;
+            const output = document.getElementById('ddosOutput');
+
+            if (!ip) return alert('Isi IP target dulu anjing');
+
+            const stressLinks = `
+                <p>Target: <b>\( {ip}: \){port}</b> | Method: <b>${method.toUpperCase()}</b> | Time: ${time}s</p>
+                <p>Stress link siap dibagikan:</p>
+                <a class="stress" href="https://stresser.su/method/\( {method}?host= \){ip}&port=\( {port}&time= \){time}" target="_blank">STRESSER.SU ${method.toUpperCase()}</a><br>
+                <a class="stress" href="https://stress.them/&host=\( {ip}&port= \){port}&time=\( {time}&method= \){method}" target="_blank">STRESS.THEM ${method.toUpperCase()}</a><br>
+                <a class="stress" href="https://freestresser.so/stress?ip=\( {ip}&port= \){port}&time=${time}" target="_blank">FreeStresser L7</a><br>
+                <a class="stress" href="https://layer7.stresser.app/?target=\( {ip}: \){port}&time=${time}" target="_blank">Layer7 Stresser</a>
+            `;
+            output.innerHTML = stressLinks;
+            output.style.display = 'block';
+        }
+
+        function generatePayment() {
+            const store = document.getElementById('storeName').value || 'ELZZ STORE';
+            const nope = document.getElementById('nope').value || '0851xxxxxxxx';
+            const qr = document.getElementById('qrLink').value;
+            const theme = document.getElementById('theme').value;
+            const output = document.getElementById('paymentOutput');
+
+            if (!qr) return alert('Link QR Catbox wajib diisi kontol');
+
+            let bgStyle = '';
+            if (theme === 'blue') bgStyle = 'background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #00ffea;';
+            if (theme === 'cyber') bgStyle = 'background: #000; color: #00ff00; text-shadow: 0 0 10px #00ff00;';
+            if (theme === 'senja') bgStyle = 'background: linear-gradient(to bottom, #ff7e5f, #feb47b, #86A8E7); color: white;';
+
+            const htmlCode = `
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>${store}</title>
+<style>body{margin:0;padding:0;font-family:Arial;${bgStyle}height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+h1{font-size:3em;color:#ff00aa;text-shadow:0 0 15px #ff00aa;}
+p{font-size:1.5em;}
+img{max-width:300px;border:5px solid #ff00aa;border-radius:15px;}</style></head>
+<body>
+<h1>${store}</h1>
+<p>Silahkan transfer ke nomor:</p>
+<h2 style="color:yellow;font-size:2em;">${nope}</h2>
+<p>Scan QR di bawah ini:</p>
+<img src="${qr}" alt="QR Payment">
+<p style="margin-top:50px;color:#fff;">Terima kasih telah order di ${store} 🔥</p>
+</body></html>`;
+
+            output.innerHTML = `<pre style="text-align:left;background:#000;padding:15px;border-radius:10px;overflow:auto;">${htmlCode.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre><br>
+                <button onclick="navigator.clipboard.writeText(\`${htmlCode}\`)">COPY CODE HTML</button>`;
+            output.style.display = 'block';
+        }
+    </script>
+</body>
+      </html>
